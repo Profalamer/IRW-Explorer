@@ -10,7 +10,7 @@ jamovi is free, open-source statistical software with a spreadsheet interface. Y
 
 This module is nearly ready for broader testing and is still under development. It is distributed here as a sideload package ahead of publication in the jamovi library. The build provided here targets **Apple Silicon Macs** and was tested with **jamovi 2.7.39**. Dataset retrieval requires an internet connection.
 
-1. [Download IRW Explorer 0.3.18 (.jmo)](./IRWExplorer_0.3.18.jmo?raw=true).
+1. [Download IRW Explorer 0.3.19 (.jmo)](./IRWExplorer_0.3.19.jmo?raw=true).
 2. In jamovi Desktop, go to **Analyses → Modules → jamovi library**.
 
    ![The jamovi Modules menu with jamovi library selected](./modules-library.jpg)
