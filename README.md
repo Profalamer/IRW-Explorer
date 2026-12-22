@@ -1,16 +1,14 @@
 # IRW Explorer
 
-IRW Explorer is a preview module for browsing and importing [Item Response Warehouse](https://itemresponsewarehouse.org/) datasets directly in jamovi. Search by dataset title, author, or construct, or narrow the catalog using filters such as language, study design, and response format. Select a dataset to review its citation and available variables, then open it as a jamovi spreadsheet.
+Browse the [Item Response Warehouse (IRW)](https://itemresponsewarehouse.org/) and open item responses directly in a jamovi spreadsheet.
 
-## Get jamovi
+**[Download IRW Explorer 0.3.30 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.30.jmo)**
 
-jamovi is free, open-source statistical software with a spreadsheet interface. You can explore data and run analyses using menus and dialog boxes. Choose **Download Desktop** and install the version for your operating system. [Official jamovi download](https://www.jamovi.org/#download)
+This preview is under development and is available by sideloading. It has been tested locally with jamovi 2.7.39 on macOS. Windows and Linux installers are still pending.
 
 ## Install the preview
 
-This module is nearly ready for broader testing and is still under development. It is distributed here as a sideload package ahead of publication in the jamovi library. The build provided here targets **Apple Silicon Macs** and was tested with **jamovi 2.7.39**. Dataset retrieval requires an internet connection.
-
-1. [Download IRW Explorer 0.3.19 (.jmo)](./IRWExplorer_0.3.19.jmo?raw=true).
+1. [Download jamovi Desktop](https://www.jamovi.org/#download), a free, open-source statistics application, and install it. Download the module above and keep the file in `.jmo` format.
 2. In jamovi Desktop, go to **Analyses → Modules → jamovi library**.
 
    ![The jamovi Modules menu with jamovi library selected](./modules-library.jpg)
@@ -22,6 +20,26 @@ This module is nearly ready for broader testing and is still under development. 
 4. Go to **Analyses → IRW Explorer → Browse and Import**. Select a dataset and click **Open in jamovi**.
 
    ![IRW Explorer showing the Browse and Import command](./browse-and-import.jpg)
+
+## Try a dataset
+
+In **Browse datasets**, enter `mhscdc` in **Search by table ID** to find 12 tables in the bundled catalog. Select `mhscdc_fried_2020_se` to explore the EMA Self-Efficacy Scale. You can also search by title, author or construct. Selecting a dataset narrows **Matching tables** to that dataset.
+
+- **Show IRW item text** retrieves wording and item IDs separately from the responses. The v868 index links 2,953 tables. Verify reconstructed wording against the original instrument and check reuse rights.
+- **Citation** displays the source reference when available and the IRW article as separate paragraphs. Right-click the references, then choose **Html → Copy** (the overlapping rectangles). The table link and release details appear separately.
+- **Preview before opening** lets you inspect the import and available waves. **Open in jamovi** opens the spreadsheet in a new window.
+
+## Catalog updates
+
+Each new analysis starts with **IRW v868** (11,652 core tables). Browse the bundled catalog offline. Click **Check and update IRW catalog** to check IRW’s release manifest and load a newer core catalog for this analysis when available. Use **Use bundled v868** to return to the original catalog after updating.
+
+The separate item-text index stays at v868. Catalog checks, wording and response downloads require internet access. The imported window title identifies the IRW release and Redivis version.
+
+## Import behavior
+
+- **One row per participant** gives each item its own column, with separate columns across waves. Repeated ratings that would share a cell use **One row per response**.
+- **Automatic** evaluates each item across selected waves in participant layout. In response layout, the single response column shares one measurement level. Two to eleven distinct whole-number codes are ordinal, other varying numeric responses are continuous, and text or fewer than two values are nominal. You can override this choice.
+- The preview supports CSV downloads up to 80 MB and 1 million rows, including missing responses. IRW counts non-missing responses, so a table may exceed the row limit after download. If Redivis requires sign-in (HTTP 401), follow the IRW table link for download options.
 
 ## Help test it
 
