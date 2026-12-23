@@ -2,7 +2,7 @@
 
 Browse the [Item Response Warehouse (IRW)](https://itemresponsewarehouse.org/) and open item responses directly in a jamovi spreadsheet.
 
-**[Download IRW Explorer 0.3.31 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.31.jmo)**
+**[Download IRW Explorer 0.3.33 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.33.jmo)**
 
 This preview is under development and is available by sideloading. It has been tested locally with jamovi 2.7.39 on macOS. Windows and Linux installers are still pending.
 
@@ -25,15 +25,15 @@ This preview is under development and is available by sideloading. It has been t
 
 In **Browse datasets**, enter `mhscdc` in **Search by table ID** to find 12 tables in the bundled catalog. Select `mhscdc_fried_2020_se` to explore the EMA Self-Efficacy Scale. You can also search by title, author or construct. Selecting a dataset narrows **Matching tables** to that dataset.
 
-- **Show IRW item text** retrieves wording and item IDs separately from the responses. The v868 index links 2,953 tables. Verify reconstructed wording against the original instrument and check reuse rights.
-- **Citation** displays the source reference when available and the IRW article as separate paragraphs. Right-click the references, then choose **Html → Copy** (the overlapping rectangles). The table link and release details appear separately.
+- **Show IRW item text** retrieves wording and item IDs separately from the responses. The wording lookup follows the active IRW release. The bundled v868 index links 2,953 tables. Verify reconstructed wording against the original instrument and check reuse rights.
+- **Citation** displays the source reference when available and the IRW article as separate paragraphs. Right-click the references, then choose **Html → Copy** (the overlapping rectangles). The table link and release details appear separately. In our macOS Word test, both references pasted as separate paragraphs without asterisks. The pasted journal title and volume appeared in plain text.
 - **Preview before opening** lets you inspect the import and available waves. **Open in jamovi** opens the spreadsheet in a new window.
 
 ## Catalog updates
 
 Each new analysis starts with **IRW v868** (11,652 core tables). Browse the bundled catalog offline. Click **Check and update IRW catalog** to check IRW’s release manifest and load a newer core catalog for this analysis when available. Use **Use bundled v868** to return to the original catalog after updating.
 
-The separate item-text index stays at v868. Catalog checks, wording and response downloads require internet access. The imported window title identifies the IRW release and Redivis version.
+The update refreshes the options panel, dataset dropdown and results together. We verified the v868 → v877 transition in jamovi on macOS. Both panes showed 11,978 tables, and we searched for and selected `barreraosorio_2022_pprs_language`, a table absent from v868. Catalog checks, wording and response downloads require internet access. The imported window title identifies the IRW release and Redivis version.
 
 ## Import behavior
 
