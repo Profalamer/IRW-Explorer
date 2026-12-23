@@ -1,8 +1,8 @@
-# IRW Explorer
+# ![IRW Explorer warehouse](irw-explorer.svg) IRW Explorer
 
 Browse the [Item Response Warehouse (IRW)](https://itemresponsewarehouse.org/) and open item responses directly in a jamovi spreadsheet.
 
-**[Download IRW Explorer 0.3.30 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.30.jmo)**
+**[Download IRW Explorer 0.3.31 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.31.jmo)**
 
 This preview is under development and is available by sideloading. It has been tested locally with jamovi 2.7.39 on macOS. Windows and Linux installers are still pending.
 
