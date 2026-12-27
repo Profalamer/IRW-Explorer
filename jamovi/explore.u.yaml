@@ -1,0 +1,62 @@
+title: Item Response Warehouse
+name: explore
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: CollapseBox
+    label: Browse datasets
+    collapsed: false
+    children:
+      - type: CustomControl
+        name: updates
+      - type: ComboBox
+        name: topic
+      - type: ComboBox
+        name: sample
+      - type: ComboBox
+        name: design
+      - type: ComboBox
+        name: language
+      - type: ComboBox
+        name: format
+      - type: ComboBox
+        name: initial
+      - type: ComboBox
+        name: page
+      - type: ComboBox
+        name: tableId
+      - type: CheckBox
+        name: showText
+      - type: Label
+        label: Manual search (optional)
+      - type: TextBox
+        name: titleQuery
+        format: string
+        width: largest
+      - type: TextBox
+        name: authorQuery
+        format: string
+        width: largest
+      - type: TextBox
+        name: constructQuery
+        format: string
+        width: largest
+      - type: TextBox
+        name: tableQuery
+        format: string
+        width: largest
+  - type: CollapseBox
+    label: Import options
+    collapsed: false
+    children:
+      - type: ComboBox
+        name: layout
+      - type: ComboBox
+        name: coding
+      - type: CheckBox
+        name: covariates
+      - type: CheckBox
+        name: validate
+      - type: ActionButton
+        name: open

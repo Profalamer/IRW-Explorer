@@ -1,0 +1,11 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+*.jmo
+*.tar.gz
+/build/
+/dist/
+/temp/
+/catalog-review/
+/IRWExplorer.Rcheck/

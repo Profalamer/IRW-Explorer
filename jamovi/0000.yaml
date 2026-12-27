@@ -1,0 +1,24 @@
+---
+name: IRWExplorer
+title: IRW Explorer
+version: 0.3.36
+jms: '1.0'
+minApp: 2.7.12
+authors:
+  - Abdullah Alamer
+maintainer: Abdullah Alamer <251184632+Profalamer@users.noreply.github.com>
+date: '2026-12-03'
+type: R
+menuIcons:
+  IRW Explorer: icons/irw-explorer.svg
+analyses:
+  - title: Item Response Warehouse
+    name: explore
+    ns: IRWExplorer
+    category: analyses
+    menuGroup: IRW Explorer
+    menuTitle: Browse and Import
+description: Browse, inspect, and import public IRW item-response tables.
+usesNative: true
+
+...

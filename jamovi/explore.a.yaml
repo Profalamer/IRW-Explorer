@@ -1,0 +1,128 @@
+---
+name: explore
+title: Item Response Warehouse
+menuGroup: IRW Explorer
+menuTitle: Browse and Import
+jas: '1.2'
+version: '0.3.36'
+options:
+  - name: data
+    type: Data
+  - name: catalogState
+    type: String
+    hidden: true
+    default: '868'
+  - name: topic
+    title: Topic
+    type: String
+    default: ''
+  - name: sample
+    title: Minimum participants
+    type: List
+    options:
+      - { name: any, title: Any sample size }
+      - { name: n100, title: 100 or more }
+      - { name: n250, title: 250 or more }
+      - { name: n500, title: 500 or more }
+      - { name: n1000, title: '1,000 or more' }
+      - { name: n5000, title: '5,000 or more' }
+      - { name: n10000, title: '10,000 or more' }
+    default: any
+  - name: design
+    title: Study design
+    type: List
+    options:
+      - name: any
+        title: Any design
+      - name: single
+        title: Cross-sectional
+      - name: longitudinal
+        title: Longitudinal
+    default: any
+  - name: language
+    title: Language
+    type: String
+    default: ''
+  - name: format
+    title: Response format
+    type: String
+    default: ''
+  - name: titleQuery
+    title: Search dataset title
+    type: String
+    default: ''
+  - name: authorQuery
+    title: Search by author
+    type: String
+    default: ''
+  - name: constructQuery
+    title: Search by construct
+    type: String
+    default: ''
+  - name: tableQuery
+    title: Search by table ID
+    type: String
+    default: ''
+  - name: initial
+    title: Table ID starts with
+    type: String
+    default: ''
+  - name: page
+    title: Results page
+    type: String
+    default: '1'
+  - name: tableId
+    title: Dataset
+    type: String
+    default: ''
+  - name: layout
+    title: Output layout
+    type: List
+    options:
+      - name: auto
+        title: Automatic
+      - name: wide
+        title: One row per participant
+      - name: long
+        title: One row per response
+    default: wide
+  - name: layoutAutoSelected
+    type: Bool
+    hidden: true
+    default: false
+  - name: wave
+    type: String
+    hidden: true
+    default: ''
+  - name: waveRow
+    type: Integer
+    hidden: true
+    min: -1
+    default: -1
+  - name: coding
+    title: Response measurement
+    type: List
+    options:
+      - { name: auto, title: Automatic (by item when wide) }
+      - { name: continuous, title: Continuous }
+      - { name: ordinal, title: Ordinal (numeric order) }
+      - { name: nominal, title: Nominal }
+      - { name: original, title: Numeric codes or nominal labels }
+    default: auto
+  - name: covariates
+    title: Include available covariates
+    type: Bool
+    default: false
+  - name: showText
+    title: Show IRW item text
+    type: Bool
+    default: false
+  - name: validate
+    title: Preview before opening
+    type: Bool
+    default: false
+  - name: open
+    title: Open in jamovi
+    type: Action
+    action: open
+...

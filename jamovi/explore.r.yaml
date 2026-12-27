@@ -1,0 +1,37 @@
+---
+name: explore
+title: Item Response Warehouse
+jrs: '1.1'
+items:
+  - name: selection
+    title: Selected dataset
+    type: Html
+  - name: references
+    title: ""
+    type: Html
+    visible: false
+  - name: wording
+    title: ""
+    type: Html
+    visible: false
+  - name: waves
+    title: Select a wave
+    type: Table
+    visible: false
+    rowSelect: (waveRow)
+    columns:
+      - name: wave
+        title: Wave
+        type: text
+      - name: records
+        title: Response rows
+        type: integer
+  - name: import
+    title: Import preview
+    type: Html
+    visible: false
+  - name: matches
+    title: Matching tables
+    type: Html
+    clearWith: [topic, sample, design, language, format, initial, titleQuery, authorQuery, constructQuery, tableQuery, page, tableId]
+...

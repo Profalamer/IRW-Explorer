@@ -1,0 +1,11 @@
+Package: IRWExplorer
+Type: Package
+Title: Item Response Warehouse Explorer for jamovi
+Version: 0.3.36
+Authors@R: person("Abdullah", "Alamer", role = c("aut", "cre"), email = "251184632+Profalamer@users.noreply.github.com")
+Description: Browses the Item Response Warehouse and imports public item-response
+    tables into jamovi. Provides dataset filters, citations, item wording and
+    versioned catalog updates.
+License: GPL-3
+Encoding: UTF-8
+Imports: jmvcore, R6, curl, jsonlite
