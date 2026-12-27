@@ -2,9 +2,9 @@
 
 Browse the [Item Response Warehouse (IRW)](https://itemresponsewarehouse.org/) and open item responses directly in a jamovi spreadsheet.
 
-**[Download IRW Explorer 0.3.33 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.33.jmo)**
+**[Download IRW Explorer 0.3.35 for Apple Silicon Macs (.jmo)](https://github.com/Profalamer/IRW-Explorer/raw/refs/heads/main/IRWExplorer_0.3.35.jmo)**
 
-This preview is under development and is available by sideloading. It has been tested locally with jamovi 2.7.39 on macOS. Windows and Linux installers are still pending.
+This preview is under development and is available by sideloading. It has been tested locally with jamovi 2.7.39 on macOS. Windows and Linux installers are still pending. The warehouse ribbon SVG is included in 0.3.35. Our macOS test showed the generic ribbon icon in jamovi 2.7.39, so the warehouse icon still needs a visual check on Ubuntu.
 
 ## Install the preview
 
@@ -33,7 +33,7 @@ In **Browse datasets**, enter `mhscdc` in **Search by table ID** to find 12 tabl
 
 Each new analysis starts with **IRW v868** (11,652 core tables). Browse the bundled catalog offline. Click **Check and update IRW catalog** to check IRW’s release manifest and load a newer core catalog for this analysis when available. Use **Use bundled v868** to return to the original catalog after updating.
 
-The update refreshes the options panel, dataset dropdown and results together. We verified the v868 → v877 transition in jamovi on macOS. Both panes showed 11,978 tables, and we searched for and selected `barreraosorio_2022_pprs_language`, a table absent from v868. Catalog checks, wording and response downloads require internet access. The imported window title identifies the IRW release and Redivis version.
+The first update may take up to a minute. **Matching tables** keeps the current rows visible during the transfer and refreshes once the complete catalog is ready. We verified the v868 → v905 transition in jamovi 2.7.39 on macOS. Both panes showed 12,333 tables, and we found `barreraosorio_2022_pprs_language`, a table absent from v868. Catalog checks, wording and response downloads require internet access. The imported window title identifies the IRW release and Redivis version.
 
 ## Import behavior
 
