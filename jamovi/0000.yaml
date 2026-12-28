@@ -1,7 +1,7 @@
 ---
 name: IRWExplorer
 title: IRW Explorer
-version: 0.3.36
+version: 0.3.37
 jms: '1.0'
 minApp: 2.7.12
 authors:
@@ -18,7 +18,11 @@ analyses:
     category: analyses
     menuGroup: IRW Explorer
     menuTitle: Browse and Import
-description: Browse, inspect, and import public IRW item-response tables.
+description: >-
+  Developed and maintained by Abdullah Alamer. Browse and import public Item
+  Response Warehouse (IRW) data. Report module bugs at
+  https://github.com/Profalamer/IRW-Explorer/issues and data questions at
+  https://github.com/ben-domingue/irw/issues.
 usesNative: true
 
 ...

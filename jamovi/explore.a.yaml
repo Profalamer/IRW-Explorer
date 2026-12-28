@@ -4,14 +4,14 @@ title: Item Response Warehouse
 menuGroup: IRW Explorer
 menuTitle: Browse and Import
 jas: '1.2'
-version: '0.3.36'
+version: '0.3.37'
 options:
   - name: data
     type: Data
   - name: catalogState
     type: String
     hidden: true
-    default: '868'
+    default: 'bundled'
   - name: topic
     title: Topic
     type: String

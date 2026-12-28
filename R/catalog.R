@@ -1,3 +1,8 @@
+irw_bundled_release <- function() {
+    path <- system.file("extdata", "catalog-release.txt", package = "IRWExplorer", mustWork = TRUE)
+    scan(path, what = integer(), nmax = 1L, quiet = TRUE)
+}
+
 irw_catalog <- function() {
     catalog <- readRDS(system.file("extdata", "catalog.rds", package = "IRWExplorer", mustWork = TRUE))
     catalog$language <- normalize_irw_language(catalog$language)

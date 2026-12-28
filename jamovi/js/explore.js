@@ -1,9 +1,10 @@
 'use strict';
 
 const bundled = require('./catalog-index.json');
+const bundledRelease = require('./catalog-release.json').release;
 
 let catalog = bundled;
-let activeRelease = 868;
+let activeRelease = bundledRelease;
 let topics, formats, initials, languages;
 const pageSize = 50;
 function tableInitial(table) {
@@ -44,11 +45,11 @@ function setupUpdates(ui) {
     status.setAttribute('role','status');
     const reset=doc.createElement('button');
     reset.type='button';
-    reset.textContent='Use bundled v868';
+    reset.textContent='Use bundled v'+bundledRelease;
     reset.style.margin='6px 0 0';
     host.append(button,status,reset);
-    const read=()=>options.getOption('catalogState').getValue() || '868';
-    let last, pending, batches=[], previous=868, deadline;
+    const read=()=>options.getOption('catalogState').getValue() || 'bundled';
+    let last, pending, batches=[], previous=bundledRelease, deadline;
     const request=value=>options.setOptionValue('catalogState',value);
     function switchCatalog(rows, version) {
         catalog=rows;
@@ -82,7 +83,7 @@ function setupUpdates(ui) {
             return;
         }
         const [release,message,meta,...lines]=state.split('\n');
-        const version=Number(release);
+        const version=release==='bundled' ? bundledRelease : Number(release);
         if (meta?.startsWith('batch:')) {
             const [,start,end,total]=meta.split(':').map(Number);
             if (start===0) batches=[];
@@ -114,7 +115,7 @@ function setupUpdates(ui) {
                 host.syncCatalog();
             },0);
         } else if (version!==activeRelease) {
-            if (version===868) switchCatalog(bundled,868);
+            if (version===bundledRelease) switchCatalog(bundled,bundledRelease);
             else if (!message?.startsWith('Check failed')) {
                 getPage(version,0);
                 return;
@@ -122,7 +123,7 @@ function setupUpdates(ui) {
         }
         status.textContent=message || 'IRW v'+version;
         button.disabled=false;
-        reset.hidden=version===868;
+        reset.hidden=version===bundledRelease;
     };
     button.addEventListener('click',()=>{
         previous=activeRelease;
@@ -132,9 +133,9 @@ function setupUpdates(ui) {
     reset.addEventListener('click',()=>{
         clearTimeout(pending);
         clearTimeout(deadline);
-        previous=868;
+        previous=bundledRelease;
         batches=[];
-        request('868');
+        request('bundled');
         host.syncCatalog();
     });
     const win=doc.defaultView;

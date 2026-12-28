@@ -6,7 +6,7 @@ exploreOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Options,
     public = list(
         initialize = function(
-            catalogState = "868",
+            catalogState = "bundled",
             topic = "",
             sample = "any",
             design = "any",
@@ -39,7 +39,7 @@ exploreOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "catalogState",
                 catalogState,
                 hidden=TRUE,
-                default="868")
+                default="bundled")
             private$..topic <- jmvcore::OptionString$new(
                 "topic",
                 topic,
@@ -299,7 +299,7 @@ exploreBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "IRWExplorer",
                 name = "explore",
-                version = c(0,3,36),
+                version = c(0,3,37),
                 options = options,
                 results = exploreResults$new(options=options),
                 data = data,
@@ -357,7 +357,7 @@ exploreBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @export
 explore <- function(
     data,
-    catalogState = "868",
+    catalogState = "bundled",
     topic = "",
     sample = "any",
     design = "any",

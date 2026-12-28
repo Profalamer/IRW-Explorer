@@ -1,4 +1,4 @@
-irw_wording <- function(table, release=868L, index=irw_word_index(release)) {
+irw_wording <- function(table, release=irw_bundled_release(), index=irw_word_index(release)) {
     key <- tolower(table)
     if (!key %in% rownames(index$lookup)) return("")
     source <- index$lookup[key,]
@@ -9,7 +9,7 @@ irw_wording <- function(table, release=868L, index=irw_word_index(release)) {
     irw_wording_html(raw, key, source, license, release)
 }
 
-irw_wording_html <- function(raw, key, source, license=NULL, release=868L) {
+irw_wording_html <- function(raw, key, source, license=NULL, release=irw_bundled_release()) {
     if (!all(c("item","item_text") %in% names(raw)) ||
         ("table" %in% names(raw) && !all(tolower(raw$table) == key)))
         stop("The wording file does not match the expected table.",call.=FALSE)

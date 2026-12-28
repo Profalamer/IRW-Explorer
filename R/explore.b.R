@@ -15,12 +15,13 @@ exploreClass <- R6::R6Class(
                 return()
             }
             header <- strsplit(substr(state,1,150),"\n",fixed=TRUE)[[1]]
-            release <- as.integer(header[1])
+            bundled_release <- irw_bundled_release()
+            release <- if (identical(header[1], "bundled")) bundled_release else as.integer(header[1])
             notice <- if (length(header)>1) paste0("<div><strong>",irw_html(header[2]),"</strong></div>") else ""
             if (is.null(private$.catalog) || !identical(private$.release, release)) {
-                private$.catalog <- if (release == 868L) irw_catalog() else tryCatch(
+                private$.catalog <- if (release == bundled_release) irw_catalog() else tryCatch(
                     irw_refresh(release), error=function(e) stop(
-                        "Could not load IRW v", release, ". Check your connection or choose Use bundled v868. ",
+                        "Could not load IRW v", release, ". Check your connection or choose Use bundled catalog. ",
                         conditionMessage(e), call.=FALSE))
                 private$.release <- release
                 private$.table <- NULL

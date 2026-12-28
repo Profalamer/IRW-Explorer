@@ -16,13 +16,19 @@ raw$item_text <- paste0("<",raw$item,">")
 stopifnot(grepl("&lt;scale&gt;",irw_import_summary(prep(raw),"","auto"),fixed=TRUE))
 d <- readRDS("inst/extdata/catalog.rds")
 x <- jsonlite::fromJSON("jamovi/js/catalog-index.json")
+release <- scan("inst/extdata/catalog-release.txt", quiet=TRUE)
+words <- readRDS("inst/extdata/item-index.rds")
+example <- d[d$table == "darkfactorfrench_pischel_2026_civic_behavior", ]
+stopifnot(release == jsonlite::fromJSON("jamovi/js/catalog-release.json")$release,
+          identical(x$hasText, tolower(d$table) %in% rownames(words$lookup)),
+          nrow(example) == 1L)
 stopifnot(identical(x$table,d$table),sum(grepl("mhscdc",x$table))==12,
-    x$descriptionLabel[x$table=="mhscdc_fried_2020_se"]=="EMA Self-Efficacy Scale",
-    !grepl(">Citation<",irw_dataset_summary(d[1,])))
+    sum(x$table=="mhscdc_fried_2020_se")==1L,
+    !grepl(">Citation<",irw_dataset_summary(example, release=release)))
 
-refs <- irw_citation(d[1,])
+refs <- irw_citation(example)
 stopifnot(grepl("<details open", refs), !grepl("Citation|right-click|Ctrl",gsub("<[^>]*>", "", refs),ignore.case=TRUE), grepl("user-select:all", refs), grepl("Pischel", refs), grepl("Domingue", refs),
           !grepl("Civic Behavior|participants|provenance|right-click|v868",refs),
-          !grepl("Domingue",irw_dataset_summary(d[1,])))
+          !grepl("Domingue",irw_dataset_summary(example, release=release)))
 
 stopifnot(lengths(regmatches(refs,gregexpr("<p style=",refs,fixed=TRUE)))==2L)

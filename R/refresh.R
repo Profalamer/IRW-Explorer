@@ -79,14 +79,23 @@ irw_latest <- function() {
     max(v)
 }
 
-irw_index_text <- function(x, words) {
-    fields <- with(x,list(table,title,construct,topic,language,format,longitudinal,n_participants,
-        irw_reference_authors(reference),ifelse(title==table,substr(description,1,60),""),
-        !is.na(longitudinal) & !longitudinal & !is.na(n_responses) & !is.na(n_participants) &
-            !is.na(n_items) & n_responses>as.double(n_participants)*n_items,
-        irw_download_allowed(n_responses),tolower(table) %in% rownames(words$lookup)))
-    fields <- lapply(fields,function(v) gsub("[\t\r\n]"," ",ifelse(is.na(v),"",as.character(v))))
-    do.call(paste,c(fields,list(sep="\t",collapse="\n")))
+irw_panel_index <- function(catalog, words) {
+    with(catalog, data.frame(
+        table, title, construct, topic, language, format, longitudinal, n_participants,
+        authors = irw_reference_authors(reference),
+        descriptionLabel = ifelse(title == table, substr(description, 1, 60), ""),
+        response_layout_required = !is.na(longitudinal) & !longitudinal &
+            !is.na(n_responses) & !is.na(n_participants) & !is.na(n_items) &
+            n_responses > as.double(n_participants) * n_items,
+        downloadable = irw_download_allowed(n_responses),
+        hasText = tolower(table) %in% rownames(words$lookup)
+    ))
+}
+
+irw_index_text <- function(catalog, words) {
+    fields <- lapply(irw_panel_index(catalog, words), function(v)
+        gsub("[\t\r\n]", " ", ifelse(is.na(v), "", as.character(v))))
+    do.call(paste, c(fields, list(sep = "\t", collapse = "\n")))
 }
 
 # Keep each result message small enough for jamovi's engine transport.
@@ -95,12 +104,13 @@ irw_check <- function(o, load_catalog=irw_refresh, load_words=irw_word_index) {
     if (!grepl("^(check|page):", state)) return(state)
     parts <- strsplit(state, ":", fixed=TRUE)[[1]]
     previous <- suppressWarnings(as.integer(parts[2]))
-    if (is.na(previous) || previous < 868L) previous <- 868L
+    bundled_release <- irw_bundled_release()
+    if (is.na(previous) || previous < 868L) previous <- bundled_release
     answer <- tryCatch({
         release <- if (parts[1]=="check") irw_latest() else as.integer(parts[3])
         offset <- if (parts[1]=="check") 0L else as.integer(parts[4])
-        if (release==868L) {
-            paste(release, "IRW v868 is current", sep="\n")
+        if (release==bundled_release) {
+            paste(release, sprintf("IRW v%d is current", release), sep="\n")
         } else {
             catalog <- load_catalog(release)
             words <- load_words(release)
@@ -125,9 +135,11 @@ irw_catalog_message <- function(request, answer) {
     paste0('<script>(function(){const panel=window.parent.frames["IRWExplorer-explore"];',
            'if(panel){panel.postMessage(',message,', "*");}})();</script>')
 }
-irw_word_index <- function(release) {
-    bundled <- readRDS(system.file("extdata","item-index.rds",package="IRWExplorer",mustWork=TRUE))
-    if (release==868L) return(bundled)
+irw_word_index <- function(release,
+                           bundled = readRDS(system.file("extdata", "item-index.rds",
+                                                        package = "IRWExplorer", mustWork = TRUE)),
+                           bundled_release = irw_bundled_release()) {
+    if (isTRUE(release == bundled_release)) return(bundled)
     cache <- tools::R_user_dir("IRWExplorer","cache")
     target <- file.path(cache,sprintf("wording-v%d.rds",release))
     if (file.exists(target)) return(readRDS(target))
