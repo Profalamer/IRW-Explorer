@@ -2,9 +2,12 @@ Package: IRWExplorer
 Type: Package
 Title: Item Response Warehouse Explorer for jamovi
 Version: 0.3.37
-Authors@R: person("Abdullah", "Alamer", role = c("aut", "cre"), email = "251184632+Profalamer@users.noreply.github.com")
-Description: Developed and maintained by Abdullah Alamer, IRW Explorer browses and imports public item-response data from the Item Response Warehouse (IRW)
-    into jamovi. Provides dataset filters, citations, item wording and
+Authors@R: c(
+    person("Abdullah", "Alamer", role = c("aut", "cre"), email = "alamer.aaa@gmail.com"),
+    person("Benjamin W.", "Domingue", role = "aut"))
+Description: IRW Explorer browses and imports public item-response data from the
+    Item Response Warehouse (IRW) into jamovi. Developed by Abdullah Alamer
+    and Benjamin W. Domingue and maintained by Abdullah Alamer. Provides dataset filters, citations, item wording and
     versioned catalog updates.
 License: GPL-3
 Encoding: UTF-8
