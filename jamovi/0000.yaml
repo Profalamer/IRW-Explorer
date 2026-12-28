@@ -5,9 +5,9 @@ version: 0.3.37
 jms: '1.0'
 minApp: 2.7.12
 authors:
-  - Abdullah Alamer
+  - Abdullah A. Alamer
   - Benjamin W. Domingue
-maintainer: Abdullah Alamer <alamer.aaa@gmail.com>
+maintainer: Abdullah A. Alamer <alamer.aaa@gmail.com>
 date: '2026-12-03'
 type: R
 menuIcons:
@@ -20,8 +20,8 @@ analyses:
     menuGroup: IRW Explorer
     menuTitle: Browse and Import
 description: >-
-  Developed by Abdullah Alamer and Benjamin W. Domingue. Maintained by
-  Abdullah Alamer. Browse and import public Item Response Warehouse (IRW) data.
+  Developed by Abdullah A. Alamer and Benjamin W. Domingue. Maintained by
+  Abdullah A. Alamer. Browse and import public Item Response Warehouse (IRW) data.
   Report module bugs at
   https://github.com/Profalamer/IRW-Explorer/issues and data questions at
   https://github.com/ben-domingue/irw/issues.
