@@ -1,6 +1,6 @@
 # IRW Explorer
 
-<img src="jamovi/icons/irw-explorer.svg" alt="IRW Explorer ribbon icon" width="90">
+<img src="jamovi/icons/irw-explorer.svg" alt="IRW Explorer ribbon icon" width="100">
 
 IRW Explorer is a jamovi module for finding public item-response datasets in the [Item Response Warehouse (IRW)](https://itemresponsewarehouse.org/) and importing them into a jamovi spreadsheet. Abdullah A. Alamer and Benjamin W. Domingue co-developed the module. Abdullah A. Alamer maintains it.
 
